@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --brightRed: hsl(12, 88%, 59%);
+  --brightRedSupLight: hsl(12, 88%, 95%);
+  --brightRedLight: hsl(12, 88%, 69%);
+  --darkGrayishBlue: hsl(227, 12%, 61%);
+  --darkBlue: hsl(228, 39%, 23%);
+  --veryPaleRed: hsl(13, 100%, 96%);
+  --veryDarkBlue: hsl(233, 12%, 13%);
+  --veryLightGray: hsl(0, 0%, 98%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-brightRed: var(--brightRed);
+  --color-brightRedSupLight: var(--brightRedSupLight);
+  --color-brightRedLight: var(--brightRedLight);
+  --color-darkGrayishBlue: var(--darkGrayishBlue);
+  --color-darkBlue: var(--darkBlue);
+  --color-veryPaleRed: var(--veryPaleRed);
+  --color-veryDarkBlue: var(--veryDarkBlue);
+  --color-veryLightGray: var(--veryLightGray); 
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+  }
+}
+
+body {
+  background: white;
+  color: black;
+  font-family: Arial, Helvetica, sans-serif;
+
+  background-image: url('/img/bg-tablet-pattern.svg');
+  background-repeat: no-repeat;
+  background-size: 800px;
+  background-position: 90% -25%;
+
+
+
+}
+#cta {
+  background-image: url('/img/bg-simplify-section-desktop.svg');
+  background-repeat: no-repeat;
+}
+
+@media(max-width: 578px){
+  body {
+  background-size: 500px;
+  background-position: 50% -50%;
+}
+#cta {
+  background-image: url('/img/bg-simplify-section-mobile.svg');
+  background-repeat: no-repeat;
+}
+
+}
+
+
+
+
+
+.hamburger {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.hamburger-top,
+.hamburger-middle,
+.hamburger-bottom {
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background-color: #000;
+  transition: all 0.3s ease;
+}
+
+.hamburger-top {
+  top: 4px;
+}
+
+.hamburger-middle {
+  top: 11px;
+}
+
+.hamburger-bottom {
+  top: 18px;
+}
+
+/* Hamburger animation */
+.open .hamburger-top {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.open .hamburger-middle {
+  opacity: 0;
+}
+
+.open .hamburger-bottom {
+  transform: translateY(-7px) rotate(-45deg);
+}
